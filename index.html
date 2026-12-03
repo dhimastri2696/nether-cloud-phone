@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nether Cloud Phone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090910;color:white;font-family:Arial}
+header{padding:22px;background:#171326}
+h1{color:#a78bfa;font-size:23px}
+main{max-width:600px;margin:auto;padding:16px}
+.card{background:#191825;border:1px solid #493568;border-radius:14px;padding:18px;margin:15px 0}
+button{background:#8056dc;color:white;border:0;padding:13px;border-radius:9px;margin:5px 3px;font-weight:bold}
+input{width:100%;padding:13px;background:#090910;color:white;border:1px solid #493568;border-radius:9px;margin:10px 0}
+#screen{height:380px;background:#050508;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+iframe{width:100%;height:100%;border:0;display:none}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>☁ NETHER CLOUD</h1>
+<small>Virtual Android Dashboard v1.0</small>
+</header>
+<main>
+<div class="card">
+<h3>Server Status</h3>
+<p id="status">🔴 Disconnected</p>
+</div>
+<div class="card">
+<h3>Connect Server</h3>
+<input id="address" placeholder="https://alamat-server-kamu">
+<button onclick="connect()">CONNECT</button>
+<button onclick="disconnect()">DISCONNECT</button>
+</div>
+<div class="card">
+<h3>Android Virtual Screen</h3>
+<div id="screen">
+<div id="placeholder">
+<h2 style="color:#a78bfa">NETHER CLOUD</h2>
+<p>Android belum terhubung</p>
+<small>Menunggu server...</small>
+</div>
+<iframe id="view" allowfullscreen></iframe>
+</div>
+<button onclick="fullscreen()">FULLSCREEN</button>
+</div>
+<div class="card">
+<h3>Device Information</h3>
+<p>Device: Android Virtual</p>
+<p>Project: Nether Cloud Phone</p>
+<p>Mode: Remote Dashboard</p>
+</div>
+</main>
+<script>
+const view=document.getElementById("view");
+function connect(){
+let url;
+try{url=new URL(document.getElementById("address").value)}
+catch{alert("Alamat server tidak valid");return}
+if(url.protocol!=="https:"){
+alert("Gunakan HTTPS");return
+}
+view.src=url.href;
+view.style.display="block";
+document.getElementById("placeholder").style.display="none";
+document.getElementById("status").textContent="🟡 Connecting";
+}
+function disconnect(){
+view.src="about:blank";
+view.style.display="none";
+document.getElementById("placeholder").style.display="block";
+document.getElementById("status").textContent="🔴 Disconnected";
+}
+function fullscreen(){
+document.getElementById("screen").requestFullscreen?.();
+}
+</script>
+</body>
+</html>
